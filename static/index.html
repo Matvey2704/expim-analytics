@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#18251f"><title>EXPIM — управленческая аналитика</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="EXPIM — главная"><span class="brand-symbol">e</span>expim<span class="brand-dot">.</span></a>
+    <div class="workspace">ВНУТРЕННЯЯ СИСТЕМА <span>Товарный бизнес</span></div>
+    <nav aria-label="Основная навигация">
+      <button class="nav active" data-view="overview"><span>◫</span> Обзор бизнеса</button>
+      <button class="nav" data-view="receipts"><span>↙</span> Поступления</button>
+      <button class="nav" data-view="sales"><span>↗</span> Продажи</button>
+      <button class="nav" data-view="inventory"><span>▤</span> Товарные остатки</button>
+    </nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span> Локальная версия <p>Демонстрационные данные<br>Ozon · Wildberries</p></div>
+  </aside>
+  <main>
+    <header class="topbar"><span>Рабочее пространство <b>/</b> Аналитика</span><span class="badge">ПРОТОТИП</span></header>
+    <section class="page-heading"><div><div class="eyebrow">ФИНАНСЫ ПОД КОНТРОЛЕМ</div><h1 id="page-title">Обзор бизнеса</h1><p id="page-subtitle">Вся картина бизнеса — от продажи до прибыли.</p></div><button class="primary" id="add-operation">＋ Добавить операцию</button></section>
+    <form id="period-form" class="toolbar"><div class="period-fields"><span>Период</span><label><span class="sr-only">Начало периода</span><input type="date" name="start" value="2026-12-01" required></label><span>—</span><label><span class="sr-only">Конец периода</span><input type="date" name="end" value="2026-12-31" required></label><button class="secondary" type="submit">Применить</button></div><span class="period-note">Остатки — на конец периода</span></form>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <div id="report" aria-busy="true"><p class="loading">Загружаем данные…</p></div>
+    <footer>EXPIM / Управленческая аналитика <span>₽ RUB · Себестоимость по FIFO</span></footer>
+  </main>
+  <dialog id="operation-dialog">
+    <form id="operation-form">
+      <div class="dialog-heading"><div><div class="eyebrow">ТОВАРНЫЙ УЧЁТ</div><h2>Новая операция</h2></div><button type="button" class="icon-button" data-close aria-label="Закрыть">×</button></div>
+      <label>Тип операции<select name="kind"><option value="receipts">Поступление</option><option value="sales">Продажа</option></select></label>
+      <div class="form-grid"><label>Дата<input type="date" name="date" value="2026-12-08" required></label><label>Товар<select name="product_id" required></select></label><label>Количество, шт.<input name="quantity" type="number" min="1" max="1000000" step="1" value="1" required></label><label><span id="price-label">Цена закупки за единицу, ₽</span><input name="price" type="number" min="0" max="10000000000" step="0.01" required></label></div>
+      <div id="sale-fields" hidden><label>Маркетплейс<select name="marketplace_id"><option value="ozon">Ozon</option><option value="wb">Wildberries</option></select></label><p class="form-hint">Расходы на всю продажу, а не на единицу товара.</p><div class="expense-fields"><label>Комиссия, ₽<input name="commission" type="number" min="0" step="0.01" value="0"></label><label>Логистика, ₽<input name="logistics" type="number" min="0" step="0.01" value="0"></label><label>Реклама, ₽<input name="advertising" type="number" min="0" step="0.01" value="0"></label></div></div>
+      <p class="form-hint">Операция пересчитает FIFO по всей истории. При нехватке товара изменения не сохранятся.</p><p id="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close>Отмена</button><button type="submit" class="primary" id="save-button">Сохранить операцию</button></div>
+    </form>
+  </dialog>
+  <dialog id="detail-dialog"><div class="dialog-heading"><div><div class="eyebrow">ПРОЗРАЧНЫЙ РАСЧЁТ</div><h2>Детализация продажи</h2></div><button class="icon-button" data-close aria-label="Закрыть">×</button></div><div id="sale-detail"></div></dialog>
+</body>
+</html>
